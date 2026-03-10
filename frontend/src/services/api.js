@@ -75,4 +75,9 @@ export const createClass = async (classData) => {
   return response.data;
 };
 
+/** Delete a class */
+export const deleteClass = async (classId) => {
+  await api.delete(`/classes/${classId}`);
+};
+
 export default api;

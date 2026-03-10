@@ -131,6 +131,11 @@ Frontend sẽ chạy tại: **http://localhost:5173** (ấn `o` hoặc click và
 - [x] **Xuất file CSV** — Nút tải xuống toàn bộ dữ liệu sinh viên đưới dạng file `.csv`.
 - [x] **Cột lớp học** — Hiển thị mã lớp trực tiếp trong bảng danh sách.
 
+### Giai đoạn 3 — Quản lý Lớp học Nâng cao & Thống kê Trực quan
+- [x] **Trang Quản lý Lớp Học riêng biệt** — Thêm, Xóa lớp học.
+- [x] **Xóa theo chuỗi (Cascade Delete)** — Tự động xóa tất cả sinh viên nếu lớp học chứa sinh viên đó bị xóa.
+- [x] **Bảng Thống Kê Nâng Cao (Chart.js)** — Biểu đồ tròn (theo chuyên ngành) và biểu đồ cột (theo lớp học).
+
 ---
 
 ## 🌱 Dữ Liệu Mẫu
@@ -138,3 +143,37 @@ Frontend sẽ chạy tại: **http://localhost:5173** (ấn `o` hoặc click và
 Dữ liệu mẫu được tạo sẵn trong file `backend/seed_data.py`. Bạn có thể chạy lệnh `python seed_data.py` để tự động tạo dữ liệu vào SQLite.
 - 4 Lớp học (VD: Computer Science 2024A)
 - 10 Sinh viên minh họa kèm điểm số và chuyên ngành.
+
+---
+
+## 📝 API Endpoints
+
+### Sinh viên (Students)
+| Method | Endpoint | Định Nghĩa |
+|---|---|---|
+| GET | `/api/students/` | Danh sách sinh viên (Hỗ trợ `?search=`) |
+| GET | `/api/students/{student_id}` | Lấy 1 sinh viên |
+| POST | `/api/students/` | Thêm sinh viên |
+| PUT | `/api/students/{student_id}` | Sửa sinh viên |
+| DELETE | `/api/students/{student_id}` | Xóa sinh viên |
+| GET | `/api/students/stats` | Lấy dữ liệu thống kê (SV, Lớp, GPA, Chuyên ngành) |
+| GET | `/api/students/export/csv` | Tải xuống file CSV |
+
+### Lớp học (Classes)
+| Method | Endpoint | Định Nghĩa |
+|---|---|---|
+| GET | `/api/classes/` | Danh sách các lớp |
+| GET | `/api/classes/{class_id}` | Lấy 1 lớp |
+| POST | `/api/classes/` | Thêm lớp mới |
+| PUT | `/api/classes/{class_id}` | Sửa lớp (Đang phát triển) |
+| DELETE | `/api/classes/{class_id}` | Xóa lớp (Cascade Delete sinh viên) |
+
+---
+
+## 📓 Lịch Sử Triển Khai
+
+| Giai đoạn | Mô Tả |
+|---|---|
+| **Giai đoạn 1** | Xây dựng MVP với các thao tác CRUD trên Sinh Viên. Tạo Backend FastAPI (SQLAlchemy, Pydantic) và Frontend React. |
+| **Giai đoạn 2** | Thêm bảng Class vào Database (One-to-Many). Thêm dropdown chọn lớp khi tạo sinh viên, tính năng Tìm kiếm, Thống kê cơ bản và Xuất CSV. |
+| **Giai đoạn 3** | Viết trang quản lý lớp học độc lập (Thêm/Xóa), cấu hình cascade delete trên Backend. Tích hợp `chart.js` và `react-chartjs-2` để hiển thị biểu đồ trực quan trong bảng thống kê. Tùy chỉnh CSS để bảng nhập thông tin canh giữa UI. |

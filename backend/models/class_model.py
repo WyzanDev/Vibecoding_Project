@@ -13,5 +13,5 @@ class ClassModel(Base):
     class_name = Column(String, nullable=False)
     advisor = Column(String, nullable=False)
 
-    # Relationship: one class has many students
-    students = relationship("Student", back_populates="class_rel")
+    # Relationship: one class has many students (cascade delete students if class is deleted)
+    students = relationship("Student", back_populates="class_rel", cascade="all, delete-orphan")

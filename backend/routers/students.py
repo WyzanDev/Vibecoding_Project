@@ -14,10 +14,13 @@ from schemas.student import StudentCreate, StudentUpdate, StudentResponse
 router = APIRouter(prefix="/api/students", tags=["students"])
 
 
+from models.class_model import ClassModel
+
 @router.get("/stats")
 def get_stats(db: Session = Depends(get_db)):
-    """Get student statistics: total count, average GPA, count by major."""
-    total = db.query(Student).count()
+    """Get student statistics: total count, average GPA, count by major, and by class."""
+    total_students = db.query(Student).count()
+    total_classes = db.query(ClassModel).count()
     avg_gpa = db.query(func.avg(Student.gpa)).scalar() or 0.0
 
     # Count students by major
@@ -28,10 +31,20 @@ def get_stats(db: Session = Depends(get_db)):
     )
     by_major = {major: count for major, count in major_counts}
 
+    # Count students by class
+    class_counts = (
+        db.query(Student.class_id, func.count(Student.id))
+        .group_by(Student.class_id)
+        .all()
+    )
+    by_class = {cls_id or "Chưa xếp lớp": count for cls_id, count in class_counts}
+
     return {
-        "total_students": total,
+        "total_students": total_students,
+        "total_classes": total_classes,
         "average_gpa": round(float(avg_gpa), 2),
         "by_major": by_major,
+        "by_class": by_class,
     }
 
 
